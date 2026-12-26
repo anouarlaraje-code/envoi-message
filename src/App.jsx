@@ -3,8 +3,9 @@ import emailjs from "@emailjs/browser";
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const nmr = import.meta.env.VITE_WHATSAPP_NUMBER;
+;
 
-const WHATSAPP_NUMBER = "212616504875";
 
 export default function App() {
   const [data, setData] = useState({ name: "", email: "", message: "", phone: "" });
@@ -40,7 +41,7 @@ export default function App() {
       `Message : ${data.message}`;
 
     window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${nmr}?text=${encodeURIComponent(text)}`,
       "_blank"
     );
   };
